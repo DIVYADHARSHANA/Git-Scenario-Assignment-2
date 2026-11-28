@@ -1,204 +1,134 @@
-\# Question 17 – Rebasing a Feature onto the Latest main
+# Question 17 – Rebasing a Feature onto the Latest main
 
+## Problem Statement
 
+Naveen created the `feature/profile` branch from `main` two days ago. Since then, teammates have added two new commits to `main`.
 
-\## Problem Statement
+The team policy requires every feature branch to be rebased onto the latest `main` before merging, so that the final commit history remains linear.
 
+The `feature/profile` branch has not been pushed to the remote repository.
 
+## Objective
 
-Naveen created `feature/profile` from `main` two days ago. Since then, teammates have added two new commits to `main`. The team policy requires every feature branch to be rebased onto the latest `main` before merging, so that the final history stays linear.
+Switch to `feature/profile`, rebase it onto the latest `main`, display the commit history, and merge it into `main` using a fast-forward merge.
 
+## Repository State
 
-
-The `feature/profile` branch has not been pushed anywhere.
-
-
-
-\## Objective
-
-
-
-Switch to `feature/profile`, rebase it onto `main`, display the commit history, and merge it into `main` using fast-forward.
-
-
-
-\## Repository State
-
-
+The branches initially contain the following commits, from oldest to newest:
 
 | Branch | Commits (Oldest to Newest) |
-
 |---|---|
-
 | `main` | C1, C2, C3, C4 |
-
 | `feature/profile` | C1, C2, P1, P2 |
 
+Here, `C3` and `C4` are the two new commits added to `main` after the feature branch was created.
 
+## Step 1: Switch to the Feature Branch
 
-\## Step 1: Switch to the Feature Branch
-
-
-
-```bash id="9n6v5e"
-
+```bash
 git switch feature/profile
-
 ```
 
+This command switches the current working branch to `feature/profile`.
 
+## Step 2: Rebase onto the Latest Main
 
-This command switches to the feature branch.
-
-
-
-\## Step 2: Rebase onto the Latest Main
-
-
-
-```bash id="0gq5z3"
-
+```bash
 git rebase main
-
 ```
 
+This command reapplies the feature branch commits on top of the latest `main` branch.
 
+Git replays the original commits `P1` and `P2` and creates new commits `P1'` and `P2'` after `C4`.
 
-This command places the feature branch commits on top of the latest `main` branch.
+The original feature commits are replaced by their rebased copies on the feature branch.
 
+## Step 3: Display the Commit History
 
-
-Git replays P1 and P2 as new commits after C4.
-
-
-
-\## Step 3: Display the Commit History
-
-
-
-```bash id="q7f3bc"
-
+```bash
 git log --oneline --graph --all
-
 ```
 
+This command displays the commit history of all local branches in a graphical format.
 
+After a successful rebase, the feature branch history is arranged as follows, from oldest to newest:
 
-The history of `feature/profile` now follows this order:
-
-
-
-```text id="t8klm1"
-
-P2'
-
-P1'
-
-C4
-
-C3
-
-C2
-
+```text
 C1
-
+|
+C2
+|
+C3
+|
+C4
+|
+P1'
+|
+P2'
 ```
 
+`P1'` and `P2'` represent the new commits created by rebasing the original feature commits onto the latest `main`.
 
+Note: The `git log` command normally displays commits in reverse chronological order, with the newest commit first.
 
-P1' and P2' represent the rebased copies of the original commits.
+## Step 4: Switch Back to Main
 
-
-
-\## Step 4: Switch to Main
-
-
-
-```bash id="g9v2xk"
-
+```bash
 git switch main
-
 ```
 
+This command switches the current working branch back to `main`.
 
+## Step 5: Merge Using Fast-Forward
 
-This command switches back to the main branch.
-
-
-
-\## Step 5: Merge Using Fast-Forward
-
-
-
-```bash id="5m2d7a"
-
+```bash
 git merge --ff-only feature/profile
-
 ```
 
+This command merges `feature/profile` into `main` using a fast-forward merge.
 
+The `--ff-only` option allows the merge only if Git can move the `main` branch pointer forward without creating an additional merge commit.
 
-This moves the `main` branch pointer forward without creating an additional merge commit.
+Since the feature branch was successfully rebased onto `main`, a fast-forward merge is possible.
 
+## Complete Solution
 
-
-\## Complete Solution
-
-
-
-```bash id="c4k8wf"
-
+```bash
 git switch feature/profile
-
 git rebase main
-
 git log --oneline --graph --all
-
 git switch main
-
 git merge --ff-only feature/profile
-
 ```
 
+## Expected Output
 
+The rebase completes successfully, and the feature commits are placed after the latest `main` commit.
 
-\## Expected Output
+The final history on `main`, from oldest to newest, is:
 
-
-
-The final history on `main` is a single straight line:
-
-
-
-```text id="b3n6hj"
-
+```text
 C1
-
+|
 C2
-
+|
 C3
-
+|
 C4
-
+|
 P1'
-
+|
 P2'
-
 ```
 
+The `main` branch pointer moves forward to `P2'` without creating an additional merge commit.
 
+The final commit history remains linear.
 
-\## Result
+## Result
 
+Successfully rebased `feature/profile` onto the latest `main` branch and merged it using a fast-forward merge.
 
+## Conclusion
 
-Successfully rebased `feature/profile` onto the latest `main` and merged it using fast-forward.
-
-
-
-\## Conclusion
-
-
-
-The `git rebase main` command places feature commits on top of the latest main branch. The `git merge --ff-only` command ensures a straight-line history without an additional merge commit.
-
+The `git rebase main` command reapplies feature branch commits on top of the latest `main` branch. The `git log --oneline --graph --all` command displays the commit history. Finally, `git merge --ff-only` merges the feature branch without creating an additional merge commit, maintaining a clean and linear history.
