@@ -1,7 +1,5 @@
 
 
-\# Q1 – Starting Version Control for a Billing Project
-
 
 
 \## Objective
