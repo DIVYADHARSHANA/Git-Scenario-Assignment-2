@@ -34,13 +34,13 @@ build/
 
 
 
-\# Ignore all log files
+# Ignore all log files
 
 *.log
 
 
 
-\# Allow audit log file
+# Allow audit log file
 
 !audit.log
 
