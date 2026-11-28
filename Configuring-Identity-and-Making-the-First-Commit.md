@@ -1,4 +1,4 @@
-# Question 2 – Configuring Identity and Making the First Commi5
+# Question 2 – Configuring Identity and Making the First Commit
 
 Problem Statement
 
