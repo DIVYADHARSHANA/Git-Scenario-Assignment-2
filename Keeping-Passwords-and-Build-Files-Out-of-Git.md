@@ -4,7 +4,7 @@
 
 
 
-\## Problem Statement
+## Problem Statement
 
 
 
@@ -12,7 +12,7 @@ A team is building a C application. The project contains source files, a configu
 
 
 
-\## Step 1: Create the .gitignore File
+## Step 1: Create the .gitignore File
 
 
 
@@ -22,13 +22,13 @@ The `.gitignore` file contains:
 
 ```gitignore
 
-\# Ignore database configuration containing passwords
+# Ignore database configuration containing passwords
 
 config.env
 
 
 
-\# Ignore compiler build folder
+# Ignore compiler build folder
 
 build/
 
@@ -48,7 +48,7 @@ build/
 
 
 
-\### Explanation
+### Explanation
 
 
 
