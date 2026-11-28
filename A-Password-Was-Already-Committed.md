@@ -1,8 +1,8 @@
-\# Question 8 – A Password Was Already Committed
+# Question 8 – A Password Was Already Committed
 
 
 
-\## Problem Statement
+## Problem Statement
 
 
 
@@ -13,8 +13,7 @@ Rahul committed and pushed `config.env`, which contains a database password. Lat
 He needs to stop tracking the file without deleting the local copy.
 
 
-
-\## Step 1: Remove the File from Git Tracking
+## Step 1: Remove the File from Git Tracking
 
 
 
@@ -30,7 +29,7 @@ This command removes `config.env` from Git tracking but keeps the file on the lo
 
 
 
-\## Step 2: Commit the Change
+## Step 2: Commit the Change
 
 
 
@@ -46,7 +45,7 @@ This command commits the removal of the file from Git tracking.
 
 
 
-\## Step 3: Push the Changes
+## Step 3: Push the Changes
 
 
 
@@ -78,7 +77,7 @@ git push origin main
 
 
 
-\## Explanation
+## Explanation
 
 
 
@@ -86,7 +85,7 @@ Adding `config.env` to `.gitignore` alone did not stop Git from tracking it beca
 
 
 
-\## Security Recommendation
+## Security Recommendation
 
 
 
@@ -94,23 +93,22 @@ Rahul should immediately change or rotate the exposed database password because 
 
 
 
-\## Expected Output
+## Expected Output
+
+
+- `config.env` is no longer tracked by Git.
+
+- The local `config.env` file remains on the computer.
+
+- The change is committed with the message `Stop tracking config.env`.
+
+- The commit is pushed to `origin/main`.
+
+- The exposed database password is changed or rotated.
 
 
 
-\- `config.env` is no longer tracked by Git.
-
-\- The local `config.env` file remains on the computer.
-
-\- The change is committed with the message `Stop tracking config.env`.
-
-\- The commit is pushed to `origin/main`.
-
-\- The exposed database password is changed or rotated.
-
-
-
-\## Conclusion
+## Conclusion
 
 
 
