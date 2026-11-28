@@ -1,5 +1,6 @@
 # Question 2 – Configuring Identity and Making the First Commit
 
+
 ## Step 1: Configure Git Username Globally
 
 ```bash
