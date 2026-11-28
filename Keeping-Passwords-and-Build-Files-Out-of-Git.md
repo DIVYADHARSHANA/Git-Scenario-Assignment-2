@@ -58,7 +58,7 @@ build/
 
 - `*.log` ignores all log files.
 
-\- `!audit.log` allows the audit log file to be tracked.
+- `!audit.log` allows the audit log file to be tracked.
 
 
 
