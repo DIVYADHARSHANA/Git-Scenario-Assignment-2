@@ -1,4 +1,4 @@
-\# Question 7 – Keeping Passwords and Build Files Out of Git
+## Question 7 – Keeping Passwords and Build Files Out of Git
 
 
 
@@ -56,7 +56,7 @@ build/
 
 \- `build/` ignores the compiler output folder.
 
-\- `\*.log` ignores all log files.
+\- `*.log` ignores all log files.
 
 \- `!audit.log` allows the audit log file to be tracked.
 
