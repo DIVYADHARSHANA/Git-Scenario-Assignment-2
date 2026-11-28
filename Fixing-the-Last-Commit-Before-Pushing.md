@@ -1,8 +1,8 @@
-\# Question 10 – Fixing the Last Commit Before Pushing
+# Question 10 – Fixing the Last Commit Before Pushing
 
 
 
-\## Problem
+## Problem
 
 
 
@@ -10,11 +10,11 @@ Sneha committed her login page with the message `Add loginn page`. She forgot to
 
 
 
-\## Solution
+## Solution
 
 
 
-\### 1. Add the missing CSS file to staging
+### 1. Add the missing CSS file to staging
 
 
 
@@ -26,7 +26,7 @@ git add login.css
 
 
 
-\### 2. Amend the previous commit with the corrected message
+### 2. Amend the previous commit with the corrected message
 
 
 
@@ -42,7 +42,7 @@ This command adds the staged `login.css` file to the previous commit and correct
 
 
 
-\### 3. Verify the latest commit
+### 3. Verify the latest commit
 
 
 
@@ -66,7 +66,7 @@ git show --stat HEAD
 
 
 
-\## Expected Output
+## Expected Output
 
 
 
@@ -99,8 +99,7 @@ The history will show only one commit above the previous commit:
 The latest commit contains `login.css`.
 
 
-
-\## Why should we avoid amending an already pushed commit?
+## Why should we avoid amending an already pushed commit?
 
 
 
