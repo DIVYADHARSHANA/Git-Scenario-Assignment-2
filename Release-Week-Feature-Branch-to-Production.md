@@ -1,324 +1,237 @@
-\# Question 20 – Release Week: Feature Branch to Production
+# Question 20 – Release Week: Feature Branch to Production
 
+## Problem Statement
 
+A team of three developers is preparing a release of their invoicing system. The invoice feature must be developed on a separate feature branch and delivered to the `main` branch.
 
-\## Problem Statement
+While development is in progress, a teammate pushes a change to `main` that modifies the same lines in `invoice.c`. When the feature branch integrates the latest changes from `main`, Git reports a merge conflict.
 
+The team wants to resolve the conflict, merge the feature into `main` with a visible merge commit, and delete the completed feature branch locally and remotely.
 
+## Objective
 
-A team of three is preparing a release of their invoicing system. The invoice feature must be developed on its own branch and delivered to `main`.
+Create a feature branch, commit the invoice changes, integrate the latest remote `main` changes, resolve the conflict, merge the feature into `main` using a merge commit, push the changes, and delete the feature branch locally and remotely.
 
+## Step 1: Create and Switch to the Feature Branch
 
-
-While working, a teammate pushes a change to `main` that edits the same lines of `invoice.c`. A conflict occurs. The team wants the feature merged with a visible merge commit, and the finished branch removed afterwards.
-
-
-
-\## Objective
-
-
-
-Create a feature branch, commit the invoice changes, integrate the latest remote main, resolve the conflict, merge the feature into main with a merge commit, and delete the feature branch locally and remotely.
-
-
-
-\## Step 1: Create and Switch to the Feature Branch
-
-
-
-```bash id="n1x5qa"
-
+```bash
 git switch -c feature/invoice
-
 ```
 
+This command creates a new branch named `feature/invoice` and switches to it.
 
+The invoice feature can now be developed independently without directly modifying `main`.
 
-This command creates the `feature/invoice` branch and switches to it.
+## Step 2: Stage and Commit the Invoice Changes
 
+After editing and saving `invoice.c`, run:
 
-
-\## Step 2: Stage and Commit the Invoice Changes
-
-
-
-After editing and saving `invoice.c`:
-
-
-
-```bash id="p4z8wb"
-
+```bash
 git add invoice.c
-
 git commit -m "Add invoice generation"
-
 ```
 
-
+- `git add invoice.c` stages the invoice source file.
+- `git commit` saves the staged changes in the local repository.
 
 This creates a commit containing the invoice feature.
 
+## Step 3: Fetch the Latest Remote Changes
 
-
-\## Step 3: Fetch the Latest Remote Changes
-
-
-
-```bash id="k7m2vd"
-
+```bash
 git fetch origin
-
 ```
 
+This command downloads the latest commits and branch information from the remote repository without changing the current working branch.
 
+The latest remote `main` changes are now available through `origin/main`.
 
-This command downloads the latest changes from the remote repository.
+## Step 4: Merge the Latest Remote Main into the Feature Branch
 
+Make sure you are still on `feature/invoice`, then run:
 
-
-\## Step 4: Merge the Latest Main into the Feature Branch
-
-
-
-```bash id="q3w6hc"
-
+```bash
 git merge origin/main
-
 ```
 
+This command attempts to merge the latest remote `main` changes into the current feature branch.
 
+Since both branches modified the same lines in `invoice.c`, Git reports a merge conflict and pauses the merge process.
 
-Git attempts to merge the latest remote main changes into `feature/invoice`.
+## Step 5: Resolve the Conflict in invoice.c
 
+Open `invoice.c` in a code editor and locate the conflicting section.
 
+Git may display conflict markers similar to the following:
 
-Since both branches changed the same lines in `invoice.c`, Git reports a merge conflict.
+```c
+<<<<<<< HEAD
+/* Invoice feature changes */
+=======
+/* Teammate's latest main branch changes */
+>>>>>>> origin/main
+```
 
+Manually edit the conflicting section to combine both developers' changes correctly.
 
+Make sure to:
 
-\## Step 5: Resolve the Conflict in invoice.c
+- Preserve the invoice feature functionality.
+- Include the teammate's latest changes.
+- Ensure the combined code is valid C code.
+- Remove all conflict markers: `<<<<<<<`, `=======`, and `>>>>>>>`.
+- Save the file.
 
+The final code should contain both sets of required changes without duplicating or breaking existing functionality.
 
+## Step 6: Stage the Resolved File and Complete the Merge
 
-Open `invoice.c` and manually edit the conflicting section.
+After resolving and saving `invoice.c`, run:
 
-
-
-Keep both the teammate's changes and the invoice feature changes in the final content. Make sure the combined code is valid and remove all conflict markers.
-
-
-
-Save the file.
-
-
-
-\## Step 6: Stage the Resolved File and Complete the Merge
-
-
-
-```bash id="b5j9nf"
-
+```bash
 git add invoice.c
+```
 
+This stages the resolved file and marks the conflict as resolved.
+
+Verify that no unresolved conflicts remain:
+
+```bash
+git diff --name-only --diff-filter=U
+```
+
+Expected output: No output.
+
+Now complete the merge:
+
+```bash
 git commit -m "Merge origin/main into feature/invoice"
-
 ```
 
+This creates a merge commit on `feature/invoice`, combining the latest remote `main` changes with the invoice feature.
 
+## Step 7: Push the Feature Branch to Remote
 
-This marks the conflict as resolved and completes the merge with a merge commit.
-
-
-
-\## Step 7: Push the Feature Branch
-
-
-
-```bash id="v2c7xm"
-
+```bash
 git push -u origin feature/invoice
-
 ```
 
+This command publishes the feature branch to the remote repository and sets up upstream tracking.
 
+## Step 8: Switch to the Main Branch
 
-This publishes the feature branch to the remote repository.
-
-
-
-\## Step 8: Switch to Main
-
-
-
-```bash id="h6k3za"
-
+```bash
 git switch main
-
 ```
 
+This command switches from `feature/invoice` to the local `main` branch.
 
+## Step 9: Update Local Main with the Latest Remote Changes
 
-This command switches to the main branch.
-
-
-
-\## Step 9: Update Local Main with the Latest Remote Main
-
-
-
-```bash id="d8q4wp"
-
+```bash
 git pull --ff-only origin main
-
 ```
 
+This command fetches and integrates the latest remote `main` changes into the local `main` branch.
 
+The `--ff-only` option allows the update only when it can be completed using a fast-forward. It prevents Git from creating an unexpected merge commit.
 
-This updates local `main` with the latest remote changes without creating a merge commit.
+## Step 10: Merge the Feature with a Visible Merge Commit
 
-
-
-\## Step 10: Merge the Feature with a Visible Merge Commit
-
-
-
-```bash id="m3v7yc"
-
+```bash
 git merge --no-ff -m "Merge feature/invoice into main" feature/invoice
-
 ```
 
+This merges `feature/invoice` into `main`.
 
+The `--no-ff` option ensures that Git creates a separate merge commit even when a fast-forward merge would be possible.
 
-The `--no-ff` option ensures that Git creates a separate merge commit.
+This preserves the feature branch's integration history and makes the merge visible in the commit graph.
 
+## Step 11: Push the Updated Main Branch
 
-
-\## Step 11: Push Main to the Remote Repository
-
-
-
-```bash id="x9b2kf"
-
+```bash
 git push origin main
-
 ```
 
+This command publishes the updated `main` branch, including the invoice feature and its merge commit, to the remote repository.
 
+## Step 12: Delete the Local Feature Branch
 
-This publishes the completed merge to the remote main branch.
+After confirming that the feature has been successfully merged into `main`, run:
 
-
-
-\## Step 12: Delete the Local Feature Branch
-
-
-
-```bash id="c4n8jh"
-
+```bash
 git branch -d feature/invoice
-
 ```
 
+This safely deletes the local `feature/invoice` branch because its changes have already been merged.
 
+## Step 13: Delete the Remote Feature Branch
 
-This safely deletes the local feature branch after it has been merged.
-
-
-
-\## Step 13: Delete the Remote Feature Branch
-
-
-
-```bash id="w6p3qa"
-
+```bash
 git push origin --delete feature/invoice
-
 ```
 
+This command deletes the completed `feature/invoice` branch from the remote repository.
 
+## Complete Solution
 
-This deletes the feature branch from the remote repository.
+First, create the feature branch and commit the invoice changes:
 
-
-
-\## Complete Solution
-
-
-
-```bash id="f7m2bx"
-
+```bash
 git switch -c feature/invoice
-
 git add invoice.c
-
 git commit -m "Add invoice generation"
+```
 
+Fetch and merge the latest remote `main`:
+
+```bash
 git fetch origin
-
 git merge origin/main
-
 ```
 
+Resolve the conflict in `invoice.c`, preserve both developers' changes, remove the conflict markers, and save the file.
 
+Then complete the merge:
 
-Resolve the conflict in `invoice.c`, keep both changes, save the file, and then run:
-
-
-
-```bash id="z5k9wd"
-
+```bash
 git add invoice.c
-
+git diff --name-only --diff-filter=U
 git commit -m "Merge origin/main into feature/invoice"
-
-git push -u origin feature/invoice
-
-git switch main
-
-git pull --ff-only origin main
-
-git merge --no-ff -m "Merge feature/invoice into main" feature/invoice
-
-git push origin main
-
-git branch -d feature/invoice
-
-git push origin --delete feature/invoice
-
 ```
 
+Push the feature branch and merge it into `main`:
 
+```bash
+git push -u origin feature/invoice
+git switch main
+git pull --ff-only origin main
+git merge --no-ff -m "Merge feature/invoice into main" feature/invoice
+git push origin main
+```
 
-\## Expected Output
+Finally, delete the completed feature branch:
 
+```bash
+git branch -d feature/invoice
+git push origin --delete feature/invoice
+```
 
+## Expected Output
 
-\- The invoice feature is committed on `feature/invoice`.
+- The invoice feature is committed on the `feature/invoice` branch.
+- The latest remote `main` changes are integrated into the feature branch.
+- The conflict in `invoice.c` is resolved while preserving both developers' changes.
+- No unresolved merge conflicts remain.
+- The feature is merged into `main` with a visible merge commit.
+- The updated `main` branch is successfully pushed to the remote repository.
+- The `feature/invoice` branch is deleted locally and remotely.
 
-\- The conflict in `invoice.c` is resolved while keeping both changes.
+## Result
 
-\- The latest remote main changes are included.
+Successfully developed and integrated the invoice feature into the `main` branch, resolved the merge conflict, created a visible merge commit, pushed the completed release, and deleted the feature branch locally and remotely.
 
-\- The invoice feature is merged into `main` with a visible merge commit.
+## Conclusion
 
-\- The updated `main` branch is pushed to `origin`.
-
-\- The `feature/invoice` branch is deleted locally and remotely.
-
-
-
-\## Result
-
-
-
-Successfully integrated the invoice feature into `main`, resolved the merge conflict, created a visible merge commit, and removed the completed feature branch.
-
-
-
-\## Conclusion
-
-
-
-Feature branches help developers work independently. Fetching and merging the latest main changes helps integrate teammates' work. Resolving conflicts carefully, using `--no-ff`, and deleting completed branches keeps the release workflow organized.
-
+Feature branches allow developers to work independently. Fetching and merging the latest remote changes helps integrate teammates' work. Resolving conflicts carefully prevents loss of code changes. The `--no-ff` option creates a visible merge commit, while deleting completed feature branches keeps the repository organized.
