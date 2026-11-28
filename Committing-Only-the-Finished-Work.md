@@ -1,10 +1,10 @@
-\# Question 3 – Committing Only the Finished Work
+# Question 3 – Committing Only the Finished Work
 
 
 
 
 
-\## Problem Statement
+## Problem Statement
 
 
 
@@ -12,7 +12,7 @@ Divya is working on an attendance tool. She has finished the attendance report, 
 
 
 
-\## Repository State
+## Repository State
 
 
 
@@ -44,7 +44,7 @@ This command stages only `attendance.py` and `report.py`. The `notes.txt` file r
 
 
 
-\## Step 2: Commit the Staged Files
+## Step 2: Commit the Staged Files
 
 
 
@@ -76,7 +76,7 @@ This command displays the remaining changes in the working directory.
 
 
 
-\## Complete Solution
+## Complete Solution
 
 
 
@@ -92,21 +92,21 @@ git status
 
 
 
-\## Expected Output
+## Expected Output
 
 
 
-\- `attendance.py` and `report.py` are included in the commit.
+- `attendance.py` and `report.py` are included in the commit.
 
-\- Commit message: `Add attendance report`.
+- Commit message: `Add attendance report`.
 
-\- `notes.txt` remains modified and unstaged.
+- `notes.txt` remains modified and unstaged.
 
-\- `notes.txt` is not included in the commit.
+- `notes.txt` is not included in the commit.
 
 
 
-\## Conclusion
+## Conclusion
 
 
 
