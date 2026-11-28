@@ -52,17 +52,17 @@ build/
 
 
 
-\- `config.env` ignores the database configuration file.
+- `config.env` ignores the database configuration file.
 
-\- `build/` ignores the compiler output folder.
+- `build/` ignores the compiler output folder.
 
-\- `*.log` ignores all log files.
+- `*.log` ignores all log files.
 
 \- `!audit.log` allows the audit log file to be tracked.
 
 
 
-\## Step 2: Check Git Status
+## Step 2: Check Git Status
 
 
 
@@ -78,7 +78,7 @@ This command checks the repository status. Only `main.c`, `utils.c`, `audit.log`
 
 
 
-\## Step 3: Stage the Required Files
+## Step 3: Stage the Required Files
 
 
 
@@ -94,7 +94,7 @@ This command stages the source files, audit log, and `.gitignore` file.
 
 
 
-\## Step 4: Commit the Files
+## Step 4: Commit the Files
 
 
 
@@ -110,11 +110,11 @@ This command creates a commit containing all the staged files.
 
 
 
-\## Complete Solution
+## Complete Solution
 
 
 
-\### .gitignore
+### .gitignore
 
 
 
@@ -124,7 +124,7 @@ config.env
 
 build/
 
-\*.log
+*.log
 
 !audit.log
 
@@ -132,7 +132,7 @@ build/
 
 
 
-\### Git Commands
+### Git Commands
 
 
 
@@ -148,23 +148,23 @@ git commit -m "Add source files and gitignore"
 
 
 
-\## Expected Output
+## Expected Output
 
 
 
-\- `config.env` is ignored.
+- `config.env` is ignored.
 
-\- The `build/` folder is ignored.
+- The `build/` folder is ignored.
 
-\- `debug.log` and `error.log` are ignored.
+- `debug.log` and `error.log` are ignored.
 
-\- `main.c`, `utils.c`, `audit.log`, and `.gitignore` are staged and committed.
+- `main.c`, `utils.c`, `audit.log`, and `.gitignore` are staged and committed.
 
-\- The commit message is `Add source files and gitignore`.
+- The commit message is `Add source files and gitignore`.
 
 
 
-\## Conclusion
+## Conclusion
 
 
 
