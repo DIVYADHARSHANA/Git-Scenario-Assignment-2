@@ -2,9 +2,6 @@
 
 
 
-\*\*Level:\*\* Easy
-
-
 
 \## Git Commands
 
