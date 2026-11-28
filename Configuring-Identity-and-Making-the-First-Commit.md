@@ -1,4 +1,10 @@
-# Question 2 – Configuring Identity and Making the First Commit
+# Question 2 – Configuring Identity and Making the First Commi5
+
+Problem Statement
+
+Arjun has installed Git on a new laptop and created a repository for his college website. The project contains two files: index.html and style.css.
+
+Git does not know his name and email address. He needs to configure his identity globally, stage both files, and create the first commit.
 
 
 ## Step 1: Configure Git Username Globally
