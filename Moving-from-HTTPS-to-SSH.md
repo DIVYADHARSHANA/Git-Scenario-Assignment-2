@@ -1,18 +1,18 @@
-\# Question 9 – Moving from HTTPS to SSH
+# Question 9 – Moving from HTTPS to SSH
 
 
 
-\## Problem
+## Problem
 
 Rahul is using HTTPS to connect to GitHub and is repeatedly asked for credentials. GitHub does not accept account passwords for Git operations. He needs to configure SSH authentication.
 
 
 
-\## Solution
+## Solution
 
 
 
-\### 1. Generate an SSH key
+### 1. Generate an SSH key
 
 ```bash
 
@@ -46,7 +46,7 @@ ssh-add \~/.ssh/id\_ed25519
 
 
 
-\### 4. Display the public key
+### 4. Display the public key
 
 ```bash
 
@@ -64,7 +64,7 @@ GitHub → Settings → SSH and GPG keys → New SSH key.
 
 
 
-\### 5. Test SSH authentication
+### 5. Test SSH authentication
 
 ```bash
 
@@ -84,7 +84,7 @@ Hi Rahul! You've successfully authenticated, but GitHub does not provide shell a
 
 
 
-\### 6. Change the remote URL from HTTPS to SSH
+### 6. Change the remote URL from HTTPS to SSH
 
 ```bash
 
@@ -116,7 +116,7 @@ origin  git@github.com:rahul/payroll.git (push)
 
 
 
-\## Explanation
+## Explanation
 
 SSH authentication allows Rahul to connect to GitHub securely using an SSH key instead of entering credentials repeatedly. After adding the public key to GitHub and changing the remote URL, Git operations can use SSH authentication.
 
