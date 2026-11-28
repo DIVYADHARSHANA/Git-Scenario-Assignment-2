@@ -1,4 +1,3 @@
-\# Question 2 – Configuring Identity and Making the First Commit
 
 
 
