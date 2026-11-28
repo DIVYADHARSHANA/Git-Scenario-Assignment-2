@@ -2,8 +2,6 @@
 
 
 
-\*\*Level:\*\* Medium
-
 
 
 \## Problem Statement
