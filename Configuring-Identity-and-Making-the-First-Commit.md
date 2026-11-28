@@ -1,68 +1,54 @@
+# Question 2 – Configuring Identity and Making the First Commit
 
-
-
-
-\## Git Commands
-
-
-
-\### 1. Configure username globally
+## Step 1: Configure Git Username Globally
 
 ```bash
-
 git config --global user.name "Arjun Kumar"
-
 ```
 
+This command sets Arjun Kumar as the username for all Git repositories on the computer.
 
-
-\### 2. Configure email globally
+## Step 2: Configure Git Email Globally
 
 ```bash
-
 git config --global user.email "arjun@example.com"
-
 ```
 
+This command sets Arjun's email address globally.
 
-
-\### 3. Stage both files
+## Step 3: Stage Both Files
 
 ```bash
-
 git add index.html style.css
-
 ```
 
+This command stages both files for the next commit.
 
-
-\### 4. Create the first commit
+## Step 4: Create the First Commit
 
 ```bash
-
 git commit -m "Add initial landing page"
-
 ```
 
+This command creates a commit with the specified message.
 
+## Complete Solution
 
-\## Explanation
+```bash
+git config --global user.name "Arjun Kumar"
+git config --global user.email "arjun@example.com"
+git add index.html style.css
+git commit -m "Add initial landing page"
+```
 
+## Expected Output
 
+- One commit is created.
+- Both `index.html` and `style.css` are included.
+- Commit message: Add initial landing page.
+- Author: Arjun Kumar.
+- Email: arjun@example.com.
 
-\- `git config --global user.name` sets the username for all repositories on the computer.
+## Conclusion
 
-\- `git config --global user.email` sets the email globally.
-
-\- `git add` stages both project files.
-
-\- `git commit` creates a commit with the specified message.
-
-
-
-\## Expected Output
-
-
-
-One commit containing `index.html` and `style.css`, with author Arjun Kumar and email arjun@example.com.
-
+Git identity is configured globally. Both project files are staged and committed with the correct author details.
