@@ -26,7 +26,7 @@ Press Enter to save the key in the default location.
 
 
 
-\### 2. Start the SSH agent
+### 2. Start the SSH agent
 
 ```bash
 
@@ -36,11 +36,11 @@ eval "$(ssh-agent -s)"
 
 
 
-\### 3. Add the private key to the SSH agent
+### 3. Add the private key to the SSH agent
 
 ```bash
 
-ssh-add \~/.ssh/id\_ed25519
+ssh-add ~/.ssh/id\_ed25519
 
 ```
 
@@ -50,7 +50,7 @@ ssh-add \~/.ssh/id\_ed25519
 
 ```bash
 
-cat \~/.ssh/id\_ed25519.pub
+cat ~/.ssh/id\_ed25519.pub
 
 ```
 
@@ -94,7 +94,7 @@ git remote set-url origin git@github.com:rahul/payroll.git
 
 
 
-\### 7. Verify the remote URL
+### 7. Verify the remote URL
 
 ```bash
 
