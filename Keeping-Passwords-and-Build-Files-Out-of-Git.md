@@ -36,7 +36,7 @@ build/
 
 \# Ignore all log files
 
-\*.log
+*.log
 
 
 
